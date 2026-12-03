@@ -16,7 +16,29 @@
     "n14": { "floor": 2, "x": 26, "y": 32, "neighbors": ["n13"] },
     "n15": { "floor": 2, "x": 26, "y": 44, "neighbors": ["n14"] },
     "n16": { "floor": 2, "x": 26, "y": 48, "neighbors": ["n15"] },
-    "n17": { "floor": 2, "x": 26, "y": 64, "neighbors": ["n16", "n3"] }
+    "n17": { "floor": 2, "x": 26, "y": 64, "neighbors": ["n16", "n3"] },
+
+    "_note2": "Second Floor waypoints",
+    "n21": { "floor": 3, "x": 50, "y": 88, "neighbors": ["n2", "n15"] },
+    "n22": { "floor": 3, "x": 35, "y": 88, "neighbors": ["n1", "n3"] },
+    "n23": { "floor": 3, "x": 20, "y": 88, "neighbors": ["n2", "n4"] },
+    "n24": { "floor": 3, "x": 18, "y": 73, "neighbors": ["n3", "n5"] },
+    "n25": { "floor": 3, "x": 18, "y": 56, "neighbors": ["n4", "n6", "n16"] },
+    "n26": { "floor": 3, "x": 18, "y": 40, "neighbors": ["n5", "n7"] },
+    "n27": { "floor": 3, "x": 18, "y": 24, "neighbors": ["n6", "n8"] },
+    "n28": { "floor": 3, "x": 35, "y": 15, "neighbors": ["n7", "n9"] },
+    "n29": { "floor": 3, "x": 50, "y": 15, "neighbors": ["n8", "n10"] },
+    "n30": { "floor": 3, "x": 65, "y": 15, "neighbors": ["n9", "n11"] },
+    "n31": { "floor": 3, "x": 82, "y": 15, "neighbors": ["n10", "n12"] },
+    "n32": { "floor": 3, "x": 82, "y": 35, "neighbors": ["n11", "n13"] },
+    "n33": { "floor": 3, "x": 82, "y": 55, "neighbors": ["n12", "n14", "n18"] },
+    "n34": { "floor": 3, "x": 82, "y": 75, "neighbors": ["n13", "n15"] },
+    "n35": { "floor": 3, "x": 65, "y": 88, "neighbors": ["n14", "n1"] },
+    "n36": { "floor": 3, "x": 30, "y": 56, "neighbors": ["n5", "n17"] },
+    "n37": { "floor": 3, "x": 50, "y": 56, "neighbors": ["n16", "n18", "n19"] },
+    "n18": { "floor": 3, "x": 70, "y": 56, "neighbors": ["n17", "n13"] },
+    "n19": { "floor": 3, "x": 50, "y": 38, "neighbors": ["n17", "n20"] },
+    "n20": { "floor": 3, "x": 50, "y": 72, "neighbors": ["n19", "n1"] }
 
   },
 
@@ -55,6 +77,45 @@
     "112C": { "floor": 2, "x": 95, "y": 65, "label": "112C Office", "asset": "floor2.png", "entryNode": "n5" },
     "112D": { "floor": 2, "x": 95, "y": 70, "label": "112D Office", "asset": "floor2.png", "entryNode": "n5" },
     "113": { "floor": 2, "x": 68, "y": 74, "label": "113 Art", "asset": "floor2.png", "entryNode": "n4" },
-    "RESTROOM": { "floor": 2, "x": 49, "y": 24, "label": "1st Floor Restroom", "asset": "floor2.png", "entryNode": "n11" }
+    "1st FLOOR RESTROOM": { "floor": 2, "x": 49, "y": 24, "label": "1st Floor Restroom", "asset": "floor2.png", "entryNode": "n11" },
+
+    "201": { "floor": 3, "x": 30, "y": 91, "label": "Class 201", "asset": "floor3.png", "entryNode": "n2" },
+    "202": { "floor": 3, "x": 10, "y": 84, "label": "Class 202", "asset": "floor3.png", "entryNode": "n3" },
+    "203": { "floor": 3, "x": 10, "y": 68, "label": "Lounge 203", "asset": "floor3.png", "entryNode": "n4" },
+    "204": { "floor": 3, "x": 40, "y": 68, "label": "High Tech 204", "asset": "floor3.png", "entryNode": "n20" },
+    "205": { "floor": 3, "x": 12, "y": 51, "label": "Office 205", "asset": "floor3.png", "entryNode": "n5" },
+    "206": { "floor": 3, "x": 7, "y": 51, "label": "Office 206", "asset": "floor3.png", "entryNode": "n5" },
+    "207": { "floor": 3, "x": 7, "y": 44, "label": "Office 207", "asset": "floor3.png", "entryNode": "n6" },
+    "208": { "floor": 3, "x": 12, "y": 44, "label": "Office 208", "asset": "floor3.png", "entryNode": "n6" },
+    "209": { "floor": 3, "x": 38, "y": 48, "label": "Science 209", "asset": "floor3.png", "entryNode": "n16" },
+    "210": { "floor": 3, "x": 10, "y": 31, "label": "Class 210", "asset": "floor3.png", "entryNode": "n7" },
+    "211": { "floor": 3, "x": 10, "y": 12, "label": "Class 211", "asset": "floor3.png", "entryNode": "n7" },
+
+    "212": { "floor": 3, "x": 25, "y": 10, "label": "Office 212", "asset": "floor3.png", "entryNode": "n8" },
+    "213": { "floor": 3, "x": 37, "y": 10, "label": "Office 213", "asset": "floor3.png", "entryNode": "n8" },
+    "214": { "floor": 3, "x": 48, "y": 7, "label": "Office 214", "asset": "floor3.png", "entryNode": "n9" },
+    "215": { "floor": 3, "x": 55, "y": 7, "label": "Office 215", "asset": "floor3.png", "entryNode": "n9" },
+    "216": { "floor": 3, "x": 63, "y": 7, "label": "Office 216", "asset": "floor3.png", "entryNode": "n10" },
+    "217": { "floor": 3, "x": 72, "y": 7, "label": "Office 217", "asset": "floor3.png", "entryNode": "n10" },
+    "218": { "floor": 3, "x": 78, "y": 12, "label": "Office 218", "asset": "floor3.png", "entryNode": "n11" },
+    "219": { "floor": 3, "x": 88, "y": 12, "label": "Office 219", "asset": "floor3.png", "entryNode": "n11" },
+
+    "220": { "floor": 3, "x": 55, "y": 32, "label": "High Tech 220", "asset": "floor3.png", "entryNode": "n19" },
+    "221": { "floor": 3, "x": 92, "y": 18, "label": "Computer 221", "asset": "floor3.png", "entryNode": "n12" },
+    "222": { "floor": 3, "x": 92, "y": 39, "label": "Computer 222", "asset": "floor3.png", "entryNode": "n12" },
+    "223": { "floor": 3, "x": 86, "y": 47, "label": "Office 223", "asset": "floor3.png", "entryNode": "n13" },
+    "224": { "floor": 3, "x": 95, "y": 47, "label": "Office 224", "asset": "floor3.png", "entryNode": "n13" },
+    "225": { "floor": 3, "x": 95, "y": 58, "label": "Office 225", "asset": "floor3.png", "entryNode": "n13" },
+    "226": { "floor": 3, "x": 86, "y": 58, "label": "Office 226", "asset": "floor3.png", "entryNode": "n13" },
+    "227": { "floor": 3, "x": 55, "y": 49, "label": "High Tech 227", "asset": "floor3.png", "entryNode": "n18" },
+    "228": { "floor": 3, "x": 60, "y": 68, "label": "High Tech 228", "asset": "floor3.png", "entryNode": "n20" },
+    "229": { "floor": 3, "x": 90, "y": 69, "label": "Class 229", "asset": "floor3.png", "entryNode": "n14" },
+    "230": { "floor": 3, "x": 90, "y": 87, "label": "Class 230", "asset": "floor3.png", "entryNode": "n14" },
+    "231": { "floor": 3, "x": 68, "y": 87, "label": "Class 231", "asset": "floor3.png", "entryNode": "n15" },
+
+    "200ST1": { "floor": 3, "x": 12, "y": 61, "label": "200ST1 Stairs", "asset": "floor3.png", "entryNode": "n4" },
+    "200ST2": { "floor": 3, "x": 83, "y": 61, "label": "200ST2 Stairs", "asset": "floor3.png", "entryNode": "n14" },
+    "STORAGE": { "floor": 3, "x": 35, "y": 36, "label": "Storage", "asset": "floor3.png", "entryNode": "n16" },
+    "2nd FLOOR RESTROOM": { "floor": 3, "x": 37, "y": 29, "label": "Men's and Women's Restrooms", "asset": "floor3.png", "entryNode": "n19" }
   }
 }
