@@ -38,7 +38,35 @@
     "n37": { "floor": 3, "x": 50, "y": 56, "neighbors": ["n16", "n18", "n19"] },
     "n18": { "floor": 3, "x": 70, "y": 56, "neighbors": ["n17", "n13"] },
     "n19": { "floor": 3, "x": 50, "y": 38, "neighbors": ["n17", "n20"] },
-    "n20": { "floor": 3, "x": 50, "y": 72, "neighbors": ["n19", "n1"] }
+    "n20": { "floor": 3, "x": 50, "y": 72, "neighbors": ["n19", "n1"] }, 
+
+    "_note3": "Third Floor waypoints",
+    "n301": { "floor": 4, "x": 67, "y": 73, "isElevator": true, "neighbors": ["n302", "n324"] }, 
+    "n302": { "floor": 4, "x": 55, "y": 73, "neighbors": ["n301", "n303"] }, 
+    "n303": { "floor": 4, "x": 44, "y": 73, "neighbors": ["n302", "n304"] }, 
+    "n304": { "floor": 4, "x": 29, "y": 73, "neighbors": ["n303", "n305"] }, 
+    "n305": { "floor": 4, "x": 23, "y": 74, "neighbors": ["n304", "n306"] }, 
+    "n306": { "floor": 4, "x": 14, "y": 71, "neighbors": ["n305", "n307"] }, 
+    "n307": { "floor": 4, "x": 16, "y": 64, "neighbors": ["n306", "n308"] }, 
+    "n308": { "floor": 4, "x": 19, "y": 60, "neighbors": ["n307", "n309"] }, 
+    "n309": { "floor": 4, "x": 21, "y": 53, "neighbors": ["n308", "n310", "n311"] }, 
+    "n310": { "floor": 4, "x": 9, "y": 52, "neighbors": ["n309"] }, 
+    "n311": { "floor": 4, "x": 24, "y": 37, "neighbors": ["n309", "n312"] }, 
+    "n312": { "floor": 4, "x": 24, "y": 32, "neighbors": ["n311", "n313"] }, 
+    "n313": { "floor": 4, "x": 42, "y": 31, "neighbors": ["n312", "n314"] }, 
+    "n314": { "floor": 4, "x": 28, "y": 31, "neighbors": ["n313", "n315"] }, 
+    "n315": { "floor": 4, "x": 55, "y": 31, "neighbors": ["n314", "n316"] }, 
+    "n316": { "floor": 4, "x": 70, "y": 32, "neighbors": ["n315", "n317"] }, 
+    "n317": { "floor": 4, "x": 76, "y": 32, "neighbors": ["n316", "n318"] }, 
+    "n318": { "floor": 4, "x": 76, "y": 37, "neighbors": ["n317", "n319"] }, 
+    "n319": { "floor": 4, "x": 76, "y": 43, "neighbors": ["n318", "n320"] }, 
+    "n320": { "floor": 4, "x": 76, "y": 52, "neighbors": ["n319", "n321", "n322"] }, 
+    "n321": { "floor": 4, "x": 89, "y": 52, "neighbors": ["n320"] }, 
+    "n322": { "floor": 4, "x": 79, "y": 59, "neighbors": ["n320", "n323"] }, 
+    "n323": { "floor": 4, "x": 79, "y": 64, "neighbors": ["n323", "n324"] }, 
+    "n324": { "floor": 4, "x": 84, "y": 71, "neighbors": ["n323", "n301"] }
+    
+
 
   },
 
@@ -116,6 +144,55 @@
     "200ST1": { "floor": 3, "x": 12, "y": 61, "label": "200ST1 Stairs", "asset": "floor3.png", "entryNode": "n4" },
     "200ST2": { "floor": 3, "x": 83, "y": 61, "label": "200ST2 Stairs", "asset": "floor3.png", "entryNode": "n14" },
     "STORAGE": { "floor": 3, "x": 35, "y": 36, "label": "Storage", "asset": "floor3.png", "entryNode": "n16" },
-    "2nd FLOOR RESTROOM": { "floor": 3, "x": 37, "y": 29, "label": "Men's and Women's Restrooms", "asset": "floor3.png", "entryNode": "n19" }
+    "2nd FLOOR RESTROOM": { "floor": 3, "x": 37, "y": 29, "label": "Men's and Women's Restrooms", "asset": "floor3.png", "entryNode": "n19" },
+
+
+   "345": { "floor": 4, "x": 75, "y": 76, "label": "345 Office", "asset": "floor4.png", "entryNode": "n301" },
+   "344": { "floor": 4, "x": 87, "y": 77, "label": "344 Office", "asset": "floor4.png", "entryNode": "n324" },
+   "342": { "floor": 4, "x": 94, "y": 69, "label": "342 Office", "asset": "floor4.png", "entryNode": "n324" },
+   "340": { "floor": 4, "x": 92, "y": 62, "label": "340 Office", "asset": "floor4.png", "entryNode": "n323" },
+   "339": { "floor": 4, "x": 85, "y": 55, "label": "339 Office", "asset": "floor4.png", "entryNode": "n321" },
+   "338": { "floor": 4, "x": 95, "y": 54, "label": "338 Office", "asset": "floor4.png", "entryNode": "n321" },
+   "337": { "floor": 4, "x": 94, "y": 50, "label": "337 Office", "asset": "floor4.png", "entryNode": "n321" },
+   "336": { "floor": 4, "x": 85, "y": 50, "label": "336 Office", "asset": "floor4.png", "entryNode": "n321" },
+   "335": { "floor": 4, "x": 64, "y": 58, "label": "335 Room", "asset": "floor4.png", "entryNode": "n320" },
+   "334": { "floor": 4, "x": 67, "y": 51, "label": "334 Room", "asset": "floor4.png", "entryNode": "n320" },
+   "333": { "floor": 4, "x": 67, "y": 40, "label": "333 Room", "asset": "floor4.png", "entryNode": "n319" },
+   "332": { "floor": 4, "x": 86, "y": 41, "label": "332 Room", "asset": "floor4.png", "entryNode": "n318" },
+   "331": { "floor": 4, "x": 86, "y": 33, "label": "331 Room", "asset": "floor4.png", "entryNode": "n318" },
+   "329": { "floor": 4, "x": 75, "y": 28, "label": "329 Office", "asset": "floor4.png", "entryNode": "n316" },
+   "328": { "floor": 4, "x": 66, "y": 28, "label": "328 Office", "asset": "floor4.png", "entryNode": "n316" },
+   "327": { "floor": 4, "x": 58, "y": 27, "label": "327 Office", "asset": "floor4.png", "entryNode": "n315" },
+   "326": { "floor": 4, "x": 52, "y": 27, "label": "326 Office", "asset": "floor4.png", "entryNode": "n315" },
+   "324": { "floor": 4, "x": 41, "y": 27, "label": "324 Office", "asset": "floor4.png", "entryNode": "n314" },
+   "322": { "floor": 4, "x": 25, "y": 28, "label": "322 Office", "asset": "floor4.png", "entryNode": "n313" },
+    "321": { "floor": 4, "x": 14, "y": 32, "label": "321 Room", "asset": "floor4.png", "entryNode": "n311" },
+    "320": { "floor": 4, "x": 12, "y": 41, "label": "320 Room", "asset": "floor4.png", "entryNode": "n311" },
+    "319": { "floor": 4, "x": 15, "y": 50, "label": "319 Office", "asset": "floor4.png", "entryNode": "n310" },
+    "318": { "floor": 4, "x": 5, "y": 50, "label": "318 Office", "asset": "floor4.png", "entryNode": "n310" },
+    "317": { "floor": 4, "x": 5, "y": 54, "label": "317 Office", "asset": "floor4.png", "entryNode": "n310" },
+    "316": { "floor": 4, "x": 14, "y": 55, "label": "316 Office", "asset": "floor4.png", "entryNode": "n310" },
+    "315": { "floor": 4, "x": 39, "y": 48, "label": "316 Room", "asset": "floor4.png", "entryNode": "n309" },
+    "314": { "floor": 4, "x": 36, "y": 58, "label": "315 Room", "asset": "floor4.png", "entryNode": "n309" },
+    "313": { "floor": 4, "x": 7, "y": 62, "label": "313 Office", "asset": "floor4.png", "entryNode": "n307" },
+    "312": { "floor": 4, "x": 6, "y": 66, "label": "312 Office", "asset": "floor4.png", "entryNode": "n307" },
+    "311": { "floor": 4, "x": 6, "y": 69, "label": "311 Office", "asset": "floor4.png", "entryNode": "n306" },
+    "310": { "floor": 4, "x": 7, "y": 73, "label": "310 Office", "asset": "floor4.png", "entryNode": "n306" },
+    "309": { "floor": 4, "x": 11, "y": 77, "label": "309 Office", "asset": "floor4.png", "entryNode": "n306" },
+    "308": { "floor": 4, "x": 24, "y": 76, "label": "308 Office", "asset": "floor4.png", "entryNode": "n305" },
+    "307": { "floor": 4, "x": 34, "y": 76, "label": "307 Office", "asset": "floor4.png", "entryNode": "n304" },
+    "306": { "floor": 4, "x": 41, "y": 77, "label": "306 Office", "asset": "floor4.png", "entryNode": "n303" },
+    "305": { "floor": 4, "x": 47, "y": 78, "label": "305 Office", "asset": "floor4.png", "entryNode": "n303" },
+    "304": { "floor": 4, "x": 52, "y": 78, "label": "304 Office", "asset": "floor4.png", "entryNode": "n302" },
+    "303": { "floor": 4, "x": 58, "y": 77, "label": "303 Office", "asset": "floor4.png", "entryNode": "n302" },
+    "302": { "floor": 4, "x": 36, "y": 68, "label": "302 Room", "asset": "floor4.png", "entryNode": "n304" },
+    "301": { "floor": 4, "x": 59, "y": 69, "label": "301 Room", "asset": "floor4.png", "entryNode": "n301" },
+    
+    
+    "300ST1": { "floor": 4, "x": 89, "y": 59, "label": "300ST1 Stairs", "asset": "floor4.png", "entryNode": "n308" },
+    "300ST2": { "floor": 4, "x": 10, "y": 59, "label": "300ST1 Stairs", "asset": "floor4.png", "entryNode": "n322" },
+    "THIRD FLOOR BATHROOM": { "floor": 4, "x": 41, "y": 38, "label": "3rd Floor Restrooms", "asset": "floor4.png", "entryNode": "n314" },
+    "Third Floor Elevator": { "floor": 4, "x": 69, "y": 69, "label": "3rd Floor Elevator", "asset": "floor4.png", "entryNode": "n301" }
+
   }
 }
