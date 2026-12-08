@@ -92,7 +92,7 @@
     "n327": { "floor": 4, "x": 77, "y": 73, "neighbors": ["n301", "n328", "n324"] },
     "n328": { "floor": 4, "x": 75, "y": 66, "neighbors": ["n322", "n329", "n323", "n324", "n327"] },
     "n329": { "floor": 4, "x": 69, "y": 66, "neighbors": ["n340", "n328"] },
-    "n340": { "floor": 4, "x": 70, "y": 69, "neighbors": ["n329", "n49"] },
+    "n340": { "floor": 4, "x": 70, "y": 69, "isElevator": true, "neighbors": ["n329", "n49"] },
     "n341": { "floor": 4, "x": 24, "y": 62, "neighbors": ["n307", "n305", "n308"] },
     "n342": { "floor": 4, "x": 19, "y": 58, "neighbors": ["n308", "n326"] },
     "n343": { "floor": 4, "x": 24, "y": 44, "neighbors": ["n309", "n311"] },
