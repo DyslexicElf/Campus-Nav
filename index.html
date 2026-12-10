@@ -158,7 +158,7 @@
                 const x2 = waypoints[neighbor].x;
                 const y2 = waypoints[neighbor].y;
 
-                const distance2D = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+                const distance2D = (floor1 !== floor2) ? 0: Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
                 const floorPenalty = (floor1 !== floor2) ? 50.0 : 0.0;
                 const weight = distance2D + floorPenalty;
                 const altDistance = currentDist + weight;

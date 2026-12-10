@@ -24,7 +24,7 @@
     "n51": { "floor": 2, "x": 86, "y": 54, "neighbors": ["n50", "n52"] },
     "n52": { "floor": 2, "x": 91, "y": 56, "neighbors": ["n51", "n48"] },
     "n53": { "floor": 2, "x": 68, "y": 64, "neighbors": ["n4", "n5", "n54"] },
-    "n54": { "floor": 2, "x": 69, "y": 67, "isElevator":true, "neighbors": ["n53"] },
+    "n54": { "floor": 2, "x": 69, "y": 67, "isElevator": true, "neighbors": ["n53", "n49"] },
     "n55": { "floor": 2, "x": 33, "y": 71, "neighbors": ["n56", "n1"] },
     "n56": { "floor": 2, "x": 24, "y": 71, "neighbors": ["n55"] },
     "n57": { "floor": 2, "x": 16, "y": 64, "neighbors": ["n17", "n58"] },
@@ -60,7 +60,7 @@
     "n46": { "floor": 3, "x": 8, "y": 59, "neighbors": ["n45", "n20", "n326"] },
     "n47": { "floor": 3, "x": 81, "y": 58, "neighbors": ["n36", "n48"] },
     "n48": { "floor": 3, "x": 90, "y": 59, "neighbors": ["n47", "n52", "n325"] },
-    "n49": { "floor": 3, "x": 70, "y": 70, "isElevator":true, "neighbors": ["n41"] },
+    "n49": { "floor": 3, "x": 70, "y": 70, "isElevator": true, "neighbors": ["n54", "n41", "n340"] },
 
     "_note3": "Third Floor waypoints",
     "n301": { "floor": 4, "x": 69, "y": 73, "neighbors": ["n327", "n302"] },
@@ -139,6 +139,7 @@
     "113": { "floor": 2, "x": 67, "y": 74, "label": "113 Art", "asset": "floor2.png", "entryNode": "n2" },
     "1st FLOOR RESTROOM": { "floor": 2, "x": 49, "y": 24, "label": "1st Floor Restroom", "asset": "floor2.png", "entryNode": "n11" },
     "GENDER NEUTRAL RESTROOM": { "floor": 2, "x": 27, "y": 24, "label": "Gender Neutral Restroom", "asset": "floor2.png", "entryNode": "n13" },
+    "1st FLOOR ELEVATOR": { "floor": 2, "x": 69, "y": 67, "label": "1st Floor Elevator", "asset": "floor2.png", "entryNode": "n54" },
 
     "201": { "floor": 3, "x": 23, "y": 76, "label": "Class 201", "asset": "floor3.png", "entryNode": "n23" },
     "202": { "floor": 3, "x": 12, "y": 72, "label": "Class 202", "asset": "floor3.png", "entryNode": "n23" },
@@ -172,6 +173,7 @@
     "230": { "floor": 3, "x": 87, "y": 74, "label": "Class 230", "asset": "floor3.png", "entryNode": "n40" },
     "231": { "floor": 3, "x": 74, "y": 77, "label": "Class 231", "asset": "floor3.png", "entryNode": "n40" },
     "2nd FLOOR RESTROOM": { "floor": 3, "x": 41, "y": 38, "label": "Men's and Women's Restrooms", "asset": "floor3.png", "entryNode": "n30" },
+    "2nd FLOOR ELEVATOR": { "floor": 3, "x": 70, "y": 71, "label": "2nd Floor Elevator", "asset": "floor3.png", "entryNode": "n49" },
 
 
    "345": { "floor": 4, "x": 76, "y": 77, "label": "345 Office", "asset": "floor4.png", "entryNode": "n327" },
@@ -214,7 +216,8 @@
    "303": { "floor": 4, "x": 58, "y": 77, "label": "303 Office", "asset": "floor4.png", "entryNode": "n302" },
    "302": { "floor": 4, "x": 33, "y": 67, "label": "302 Room", "asset": "floor4.png", "entryNode": "n304" },
    "301": { "floor": 4, "x": 61, "y": 68, "label": "301 Room", "asset": "floor4.png", "entryNode": "n301" },
-   "3rd FLOOR RESTROOM": { "floor": 4, "x": 42, "y": 33, "label": "3rd Floor Elevator", "asset": "floor4.png", "entryNode": "n313" }
+   "3rd FLOOR RESTROOM": { "floor": 4, "x": 42, "y": 33, "label": "3rd Floor Elevator", "asset": "floor4.png", "entryNode": "n313" },
+   "3rd FLOOR ELEVATOR": { "floor": 4, "x": 70, "y": 69, "label": "3rd Floor Elevator", "asset": "floor4.png", "entryNode": "n340"}
 
   }
 }
