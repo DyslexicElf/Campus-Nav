@@ -118,7 +118,10 @@
     // ==========================================
     // 1. DIJKSTRA ALGORITHM
     // ==========================================
-    function calculateShortestPath(startNode, endNode, requiresAccessible) {
+    function calculateShortestPath(startNode, endNodes, requiresAccessible) {
+        const targetSet = new Set(Array.isArray(endNodes) ? endNodes : [endNodes]);
+        if (!waypoints[startNode]) return [];
+
         const distances = {};
         const previous = {};
         const queue = [];
@@ -131,19 +134,27 @@
         distances[startNode] = 0;
         queue.push({ id: startNode, distance: 0 });
 
+        let reachedEndNode = null;
+
         while (queue.length > 0) {
             queue.sort((a, b) => a.distance - b.distance);
             const currentItem = queue.shift();
             const current = currentItem.id;
             const currentDist = currentItem.distance;
 
-            if (current === endNode) break;
+            // Stop as soon as we reach ANY of the room's entry nodes
+            if (targetSet.has(current)) {
+                reachedEndNode = current;
+                break;
+            }
             if (currentDist > distances[current]) continue;
 
             const neighbors = waypoints[current].neighbors || [];
             if (!waypoints[current].neighbors) console.warn(`Heads up: Node ${current} is missing a neighbors array in JSON!`);
             
             for (const neighbor of neighbors) {
+                if (!waypoints[neighbor]) continue;
+
                 const floor1 = waypoints[current].floor;
                 const floor2 = waypoints[neighbor].floor;
 
@@ -158,7 +169,7 @@
                 const x2 = waypoints[neighbor].x;
                 const y2 = waypoints[neighbor].y;
 
-                const distance2D = (floor1 !== floor2) ? 0: Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+                const distance2D = (floor1 !== floor2) ? 0 : Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
                 const floorPenalty = (floor1 !== floor2) ? 50.0 : 0.0;
                 const weight = distance2D + floorPenalty;
                 const altDistance = currentDist + weight;
@@ -171,8 +182,10 @@
             }
         }
 
+        if (!reachedEndNode) return [];
+
         const path = [];
-        let curr = endNode;
+        let curr = reachedEndNode;
         while (curr) {
             path.push(curr);
             curr = previous[curr];
@@ -249,13 +262,18 @@
 
             if (targetRoom.entryNode) {
                 const isAccessible = document.getElementById('accessible-toggle').checked;
-                try {
+            try {
                     currentActivePath = calculateShortestPath(currentStartNode, targetRoom.entryNode, isAccessible);
-                    if(currentActivePath.length <= 1) throw new Error("No valid route found.");
+                    const entryNodes = Array.isArray(targetRoom.entryNode) ? targetRoom.entryNode : [targetRoom.entryNode];
+                    const isAlreadyAtEntry = entryNodes.includes(currentStartNode);
+                    if (currentActivePath.length === 0 || (currentActivePath.length === 1 && !isAlreadyAtEntry)) {
+                        throw new Error("No valid route found.");
+                    }
                     setActiveFloor(targetRoom.floor);
                     roomInput.blur();
                 } catch (err) {
                     console.error("Routing Error:", err);
+                    currentActivePath = [];
                     errorMsg.textContent = "Could not calculate route.";
                     errorMsg.style.display = 'block';
                     setActiveFloor(targetRoom.floor);
@@ -274,6 +292,33 @@
     }
 
     locateBtn.addEventListener('click', executeManualSearch);
+    document.getElementById('accessible-toggle').addEventListener('change', (e) => {
+        if (!activeTargetRoom || !activeTargetRoom.entryNode) return;
+
+        const isAccessible = e.target.checked;
+        errorMsg.style.display = 'none';
+
+        try {
+            currentActivePath = calculateShortestPath(currentStartNode, activeTargetRoom.entryNode, isAccessible);
+            const entryNodes = Array.isArray(activeTargetRoom.entryNode)
+                ? activeTargetRoom.entryNode
+                : [activeTargetRoom.entryNode];
+            const isAlreadyAtEntry = entryNodes.includes(currentStartNode);
+
+            if (currentActivePath.length === 0 || (currentActivePath.length === 1 && !isAlreadyAtEntry)) {
+                throw new Error("No valid route found.");
+            }
+        } catch (err) {
+            console.error("Routing Error:", err);
+            currentActivePath = [];
+            errorMsg.textContent = "Could not calculate route.";
+            errorMsg.style.display = 'block';
+        }
+
+        const activeBtn = document.querySelector('.floor-btn.active');
+        const currentFloor = activeBtn ? activeBtn.getAttribute('data-floor') : activeTargetRoom.floor;
+        renderPath(currentFloor);
+    });
     roomInput.addEventListener('input', previewRoomLocation);
     roomInput.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') executeManualSearch();
@@ -297,7 +342,9 @@
                 if (scannedRoom && roomDatabase[scannedRoom]) {
                     const startRoomData = roomDatabase[scannedRoom];
                     if (startRoomData.entryNode) {
-                        currentStartNode = startRoomData.entryNode;
+                        currentStartNode = Array.isArray(startRoomData.entryNode)
+                          ? startRoomData.entryNode[0]
+                         : startRoomData.entryNode;
                         roomInput.placeholder = `You are at ${scannedRoom}. Where to?`;
                         setActiveFloor(startRoomData.floor);
                     }
