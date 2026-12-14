@@ -19,11 +19,11 @@
         <section class="card">
             <h2>Building Directory</h2>
 
-            <!-- Building Selection Dropdown (Moved above the search/directory controls) -->
+            <!-- Building Selection Dropdown -->
             <div class="building-select-group" style="margin: 10px 0 15px 0; display: flex; align-items: center; gap: 10px;">
                 <label for="building-select" style="font-weight: bold; font-size: 14px;">Building:</label>
                 <select id="building-select" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; flex-grow: 1; background: #fff; cursor: pointer;">
-                    <option value="campus">Campus </option>
+                    <option value="campus">Campus</option>
                     <option value="paul">Paul Hall</option>
                     <option value="robert">Robert Frost</option>
                 </select>
@@ -36,7 +36,7 @@
                 <button id="manual-locate-btn">Locate</button>
                 <button id="scan-qr-btn">Scan QR</button>
             </div>
-            
+
             <div class="options-group" style="margin-top: 10px;">
                 <input type="checkbox" id="accessible-toggle">
                 <label for="accessible-toggle">Require Elevator / Accessible Route</label>
@@ -71,22 +71,27 @@
 
     <script>
     const baseUrl = window.location.origin + window.location.pathname.replace(/\/$/, "");
-    
+
     // --- MULTI-BUILDING DYNAMIC CONFIGURATION ---
     const urlParams = new URLSearchParams(window.location.search);
-    let activeBuilding = urlParams.get('building') || 'campus'; 
-    
+    let activeBuilding = urlParams.get('building') || 'campus';
+    let initialRoomParam = urlParams.get('room');
+
     const buildingSelect = document.getElementById('building-select');
     buildingSelect.value = activeBuilding;
 
-    let displayBuildingName = "Campus Map";
-    if (activeBuilding === 'paul') displayBuildingName = "Paul Hall";
-    if (activeBuilding === 'robert') displayBuildingName = "Robert Frost"; 
-    document.getElementById('building-title').innerText = `${displayBuildingName} - Campus-Nav`;
+    function updateBuildingTitle() {
+        let displayBuildingName = "Campus Map";
+        if (activeBuilding === 'paul') displayBuildingName = "Paul Hall";
+        if (activeBuilding === 'robert') displayBuildingName = "Robert Frost";
+        document.getElementById('building-title').innerText = `${displayBuildingName} - Campus-Nav`;
+    }
+    updateBuildingTitle();
 
     let currentActivePath = [];
     let activeTargetRoom = null;
-    let currentStartNode = "n1"; 
+    let currentStartNode = "n1";
+    let activeStartRoom = null;
     let waypoints = {};
     let roomDatabase = {};
     let isDebugMode = false;
@@ -108,14 +113,15 @@
         const newUrl = `${window.location.pathname}?building=${selectedBuilding}`;
         window.history.pushState({ path: newUrl }, '', newUrl);
         activeBuilding = selectedBuilding;
-        let displayBuildingName = "Campus Map";
-        if (activeBuilding === 'paul') displayBuildingName = "Paul Hall";
-        if (activeBuilding === 'robert') displayBuildingName = "Robert Frost";
-        document.getElementById('building-title').innerText = `${displayBuildingName} - Campus-Nav`;
+        currentStartNode = "n1";
+        activeStartRoom = null;
+        activeTargetRoom = null;
+        currentActivePath = [];
+        pin.style.display = 'none';
+        roomInput.placeholder = "e.g., 108, 317, 014";
+        updateBuildingTitle();
         loadBuildingData();
     });
-    
-
 
     // ==========================================
     // 1. DIJKSTRA ALGORITHM
@@ -132,7 +138,7 @@
             distances[nodeId] = Infinity;
             previous[nodeId] = null;
         }
-        
+
         distances[startNode] = 0;
         queue.push({ id: startNode, distance: 0 });
 
@@ -144,7 +150,6 @@
             const current = currentItem.id;
             const currentDist = currentItem.distance;
 
-            // Stop as soon as we reach ANY of the room's entry nodes
             if (targetSet.has(current)) {
                 reachedEndNode = current;
                 break;
@@ -153,7 +158,7 @@
 
             const neighbors = waypoints[current].neighbors || [];
             if (!waypoints[current].neighbors) console.warn(`Heads up: Node ${current} is missing a neighbors array in JSON!`);
-            
+
             for (const neighbor of neighbors) {
                 if (!waypoints[neighbor]) continue;
 
@@ -173,8 +178,7 @@
 
                 const distance2D = (floor1 !== floor2) ? 0 : Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
                 const floorPenalty = (floor1 !== floor2) ? 50.0 : 0.0;
-                const weight = distance2D + floorPenalty;
-                const altDistance = currentDist + weight;
+                const altDistance = currentDist + distance2D + floorPenalty;
 
                 if (altDistance < distances[neighbor]) {
                     distances[neighbor] = altDistance;
@@ -208,6 +212,21 @@
                 renderPath(floorNumber);
             }
         });
+    }
+
+    function applyStartRoom(roomId) {
+        const key = roomId.toUpperCase();
+        const startRoomData = roomDatabase[key];
+        if (!startRoomData) return;
+
+        activeStartRoom = startRoomData;
+        if (startRoomData.entryNode) {
+            currentStartNode = Array.isArray(startRoomData.entryNode)
+                ? startRoomData.entryNode[0]
+                : startRoomData.entryNode;
+        }
+        roomInput.placeholder = `You are at ${key}. Where to?`;
+        setActiveFloor(startRoomData.floor);
     }
 
     function showRoomLocation(targetRoom) {
@@ -249,22 +268,22 @@
     function executeManualSearch() {
         const queryRoom = roomInput.value.trim().toUpperCase();
         errorMsg.style.display = 'none';
-        currentActivePath = []; 
-        activeTargetRoom = null; 
-        
+        currentActivePath = [];
+        activeTargetRoom = null;
+
         if (!queryRoom) {
             errorMsg.textContent = "Please enter a room number.";
             errorMsg.style.display = 'block';
             return;
         }
-        
+
         if (roomDatabase[queryRoom]) {
             const targetRoom = roomDatabase[queryRoom];
             showRoomLocation(targetRoom);
 
             if (targetRoom.entryNode) {
                 const isAccessible = document.getElementById('accessible-toggle').checked;
-            try {
+                try {
                     currentActivePath = calculateShortestPath(currentStartNode, targetRoom.entryNode, isAccessible);
                     const entryNodes = Array.isArray(targetRoom.entryNode) ? targetRoom.entryNode : [targetRoom.entryNode];
                     const isAlreadyAtEntry = entryNodes.includes(currentStartNode);
@@ -294,6 +313,7 @@
     }
 
     locateBtn.addEventListener('click', executeManualSearch);
+
     document.getElementById('accessible-toggle').addEventListener('change', (e) => {
         if (!activeTargetRoom || !activeTargetRoom.entryNode) return;
 
@@ -321,6 +341,7 @@
         const currentFloor = activeBtn ? activeBtn.getAttribute('data-floor') : activeTargetRoom.floor;
         renderPath(currentFloor);
     });
+
     roomInput.addEventListener('input', previewRoomLocation);
     roomInput.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') executeManualSearch();
@@ -329,27 +350,20 @@
     scanBtn.addEventListener('click', () => {
         readerDiv.style.display = 'block';
         const html5QrCode = new Html5Qrcode("reader");
-        
-        const qrCodeSuccessCallback = (decodedText, decodedResult) => {
+
+        const qrCodeSuccessCallback = (decodedText) => {
             try {
                 const url = new URL(decodedText);
                 const scannedRoom = url.searchParams.get("room");
                 const scannedBuilding = url.searchParams.get("building");
-                
+
                 if (scannedBuilding && scannedBuilding !== activeBuilding) {
                     window.location.href = decodedText;
                     return;
                 }
 
-                if (scannedRoom && roomDatabase[scannedRoom]) {
-                    const startRoomData = roomDatabase[scannedRoom];
-                    if (startRoomData.entryNode) {
-                        currentStartNode = Array.isArray(startRoomData.entryNode)
-                          ? startRoomData.entryNode[0]
-                         : startRoomData.entryNode;
-                        roomInput.placeholder = `You are at ${scannedRoom}. Where to?`;
-                        setActiveFloor(startRoomData.floor);
-                    }
+                if (scannedRoom) {
+                    applyStartRoom(scannedRoom);
                 }
             } catch (e) {
                 errorMsg.textContent = "Unrecognized QR format.";
@@ -360,7 +374,7 @@
         };
 
         html5QrCode.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 250, height: 250 } }, qrCodeSuccessCallback)
-            .catch(err => {
+            .catch(() => {
                 errorMsg.textContent = "Camera access denied.";
                 errorMsg.style.display = 'block';
                 readerDiv.style.display = 'none';
@@ -371,12 +385,12 @@
     // 3. MAP RENDERING
     // ==========================================
     function renderPath(floorNumber) {
-        svgOverlay.innerHTML = ''; 
+        svgOverlay.innerHTML = '';
 
         if (isDebugMode) {
             for (const [id, data] of Object.entries(waypoints)) {
                 if (data.floor == floorNumber) {
-                    data.neighbors.forEach(nId => {
+                    (data.neighbors || []).forEach(nId => {
                         const nData = waypoints[nId];
                         if (nData && nData.floor == floorNumber) {
                             svgOverlay.innerHTML += `<line x1="${data.x}%" y1="${data.y}%" x2="${nData.x}%" y2="${nData.y}%" stroke="rgba(0,36,78,0.3)" stroke-width="2"/>`;
@@ -388,6 +402,15 @@
             }
         }
 
+        // Connect scanned start room to the first waypoint on the route
+        if (currentActivePath.length > 0 && activeStartRoom && activeStartRoom.floor == floorNumber) {
+            const firstNode = waypoints[currentActivePath[0]];
+            if (firstNode && firstNode.floor == floorNumber) {
+                svgOverlay.innerHTML += `<line x1="${activeStartRoom.x}%" y1="${activeStartRoom.y}%" x2="${firstNode.x}%" y2="${firstNode.y}%" stroke="#FDB913" stroke-width="6" />`;
+            }
+        }
+
+        // Draw waypoint-to-waypoint route segments
         if (currentActivePath.length > 1) {
             for (let i = 0; i < currentActivePath.length - 1; i++) {
                 const n1 = waypoints[currentActivePath[i]];
@@ -398,6 +421,7 @@
             }
         }
 
+        // Connect last waypoint to destination room
         if (currentActivePath.length > 0 && activeTargetRoom && activeTargetRoom.floor == floorNumber) {
             const finalNodeId = currentActivePath[currentActivePath.length - 1];
             const finalNode = waypoints[finalNodeId];
@@ -406,11 +430,12 @@
             }
         }
 
-        if (currentStartNode && waypoints[currentStartNode]) {
-            const startNodeData = waypoints[currentStartNode];
-            if (startNodeData.floor == floorNumber) {
-                startPin.style.left = startNodeData.x + '%';
-                startPin.style.top = startNodeData.y + '%';
+        // Place start pin at the actual scanned room (fallback to default start waypoint)
+        const startDisplayData = activeStartRoom || waypoints[currentStartNode];
+        if (startDisplayData) {
+            if (startDisplayData.floor == floorNumber) {
+                startPin.style.left = startDisplayData.x + '%';
+                startPin.style.top = startDisplayData.y + '%';
                 startPin.style.display = 'block';
             } else {
                 startPin.style.display = 'none';
@@ -427,25 +452,24 @@
             const floorNum = btn.getAttribute('data-floor');
             const testImg = new Image();
 
-        testImg.onload = () => {
-            if (buildingAtCheck === activeBuilding) {
-                btn.style.display = 'inline-block';
-            }
-        };
+            testImg.onload = () => {
+                if (buildingAtCheck === activeBuilding) {
+                    btn.style.display = 'inline-block';
+                }
+            };
 
-        testImg.onerror = () => {
-            if (buildingAtCheck === activeBuilding) {
-                btn.style.display = 'none';
-            }
-        };
+            testImg.onerror = () => {
+                if (buildingAtCheck === activeBuilding) {
+                    btn.style.display = 'none';
+                }
+            };
 
-        testImg.src = `images/${activeBuilding}/floor${floorNum}.png`;
-    });
-}
-    
+            testImg.src = `images/${activeBuilding}/floor${floorNum}.png`;
+        });
+    }
+
     function loadBuildingData() {
         updateFloorButtons();
-        // Matches JSON files like data/Paul_map.json or data/Campus_map.json
         fetch(`data/${activeBuilding}_map.json`)
             .then(response => {
                 if (!response.ok) throw new Error(`Could not load ${activeBuilding}_map.json`);
@@ -454,15 +478,22 @@
             .then(data => {
                 waypoints = data.waypoints;
                 roomDatabase = data.rooms;
-                setActiveFloor('2');
+
+                if (initialRoomParam && roomDatabase[initialRoomParam.toUpperCase()]) {
+                    applyStartRoom(initialRoomParam);
+                    initialRoomParam = null;
+                } else {
+                    setActiveFloor('2');
+                }
+
                 if (roomInput.value.trim()) previewRoomLocation();
                 generateQRDashboard();
             })
             .catch(error => {
                 console.error("Error loading map data:", error);
                 if (isDebugMode) {
-                errorMsg.textContent = `System error: Failed to load coordinates for ${activeBuilding} building.`;
-                errorMsg.style.display = 'block';
+                    errorMsg.textContent = `System error: Failed to load coordinates for ${activeBuilding} building.`;
+                    errorMsg.style.display = 'block';
                 }
             });
     }
@@ -472,9 +503,9 @@
     });
 
     function generateQRDashboard() {
-        qrGrid.innerHTML = ''; 
+        qrGrid.innerHTML = '';
         for (const [roomId, roomInfo] of Object.entries(roomDatabase)) {
-            const roomUrl = `${baseUrl}?building=${activeBuilding}&room=${roomId}`; 
+            const roomUrl = `${baseUrl}?building=${activeBuilding}&room=${roomId}`;
             const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(roomUrl)}`;
             qrGrid.innerHTML += `
                 <div style="text-align: center; border: 1px solid #ccc; padding: 10px; border-radius: 8px; width: 170px;">
@@ -491,9 +522,9 @@
     }
 
     document.getElementById('debug-toggle').addEventListener('click', function() {
-        isDebugMode = !isDebugMode; 
+        isDebugMode = !isDebugMode;
         const dashboard = document.getElementById('admin-qr-dashboard');
-        dashboard.style.display = isDebugMode ? 'flex' : 'none'; 
+        dashboard.style.display = isDebugMode ? 'flex' : 'none';
         this.style.opacity = isDebugMode ? '1' : '0.5';
         const activeFloorBtn = document.querySelector('.floor-btn.active');
         if (activeFloorBtn) renderPath(activeFloorBtn.getAttribute('data-floor'));
@@ -503,32 +534,27 @@
     // DEBUG: CLICK MAP TO GET COORDINATES
     // ==========================================
     document.querySelector('.map-wrapper').addEventListener('click', function(e) {
-        if (!isDebugMode) return; 
-        
+        if (!isDebugMode) return;
+
         const rect = this.getBoundingClientRect();
-        
         const clickX = Math.round(((e.clientX - rect.left) / rect.width) * 100);
         const clickY = Math.round(((e.clientY - rect.top) / rect.height) * 100);
-        
+
         const activeBtn = document.querySelector('.floor-btn.active');
         const floor = activeBtn ? activeBtn.getAttribute('data-floor') : 'unknown';
-        
+
         const jsonSnippet = `"n_NEW": { "floor": ${floor}, "x": ${clickX}, "y": ${clickY}, "neighbors": [] },`;
-        
-        // Log to console for your history
         console.log(jsonSnippet);
-        
-        // Silently copy to clipboard
+
         navigator.clipboard.writeText(jsonSnippet).then(() => {
-            // Flash a quick visual confirmation using your existing error message element
             const msgElement = document.getElementById('search-error-msg');
             msgElement.textContent = `Copied to clipboard: Node at x:${clickX}, y:${clickY}`;
-            msgElement.style.color = '#007aff'; // Blue for info instead of red
+            msgElement.style.color = '#007aff';
             msgElement.style.display = 'block';
-            
+
             setTimeout(() => {
                 msgElement.style.display = 'none';
-                msgElement.style.color = '#ff3b30'; // Reset to red for actual errors
+                msgElement.style.color = '#ff3b30';
             }, 2000);
         }).catch(err => {
             console.error("Clipboard copy failed:", err);
@@ -542,15 +568,18 @@
         if (newBuilding && newBuilding !== activeBuilding) {
             activeBuilding = newBuilding;
             buildingSelect.value = activeBuilding;
-            const currentName = activeBuilding === 'paul' ? 'Paul Hall' : `${activeBuilding.charAt(0).toUpperCase() + activeBuilding.slice(1)} Map`;
-            document.getElementById('building-title').innerText = `${currentName} - Campus-Nav`;
+            updateBuildingTitle();
             loadBuildingData();
             return;
         }
 
-        const nodeData = waypoints[liveNodeId] || roomDatabase[liveNodeId];
+        const roomMatch = roomDatabase[liveNodeId];
+        const nodeData = waypoints[liveNodeId] || roomMatch;
         if (nodeData) {
-            currentStartNode = nodeData.entryNode || liveNodeId;
+            activeStartRoom = roomMatch || null;
+            currentStartNode = roomMatch && roomMatch.entryNode
+                ? (Array.isArray(roomMatch.entryNode) ? roomMatch.entryNode[0] : roomMatch.entryNode)
+                : liveNodeId;
             roomInput.placeholder = "Live Tracking Active...";
             if (activeTargetRoom) {
                 const targetNode = activeTargetRoom.entryNode;
